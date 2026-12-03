@@ -1,1 +1,1 @@
-{ "quality": 80 }
+{ "quality": 80, "avif": { "quality": 50 } }

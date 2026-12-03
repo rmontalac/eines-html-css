@@ -53,9 +53,12 @@ header a {
   text-decoration: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;
+  /* La transicion se declara en el estado normal para que la animacion
+     se reproduzca tanto al entrar como al salir del hover. */
+  transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
 }
 header a:hover,
-  a:focus {
+header a:focus {
     background: var(--rosa);
     color: var(--granate);
   }
@@ -66,11 +69,40 @@ main {
   padding: 1rem;
 }
 
+/* ---------- Portada ---------- */
+
 .hero {
   background: url("../img/portada.png") right center / cover;
   padding: 6rem 2rem;
+  position: relative;
+  /* Onda senoidal real (curvas de Bezier) definida en src/img/onda-portada.svg
+     e insertada en el DOM. Solo recorta el relleno inferior (6rem), nunca el texto. */
+  clip-path: url("#onda-portada");
 }
 
+/* Contraste: anclada a la derecha, al estrechar la ventana la zona crema
+   de la foto desaparece y el titulo granate cae sobre la cazuela.
+   Breakpoint medido con capturas (ver memoria). */
+@media (max-width: 1400px) {
+  .hero {
+    background-position: left center;
+  }
+}
+
+/* En movil la foto es panoramica (2170x725, 3:1) y el hero es vertical: con
+   cover solo cabria una franja estrecha. Se muestra entera como banda
+   superior y se reserva el hueco con padding-top, de modo que el texto cae
+   siempre sobre el crema solido. */
+@media (max-width: 700px) {
+  .hero {
+    background-color: var(--crema);
+    background-position: top center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    padding-top: calc(100vw / 3 + 2.5rem);
+    padding-bottom: 4rem;
+  }
+}
 
 .hero h1 {
   font-size: 3.5rem;
@@ -83,6 +115,59 @@ main {
   display: inline-block;
   padding-bottom: 1rem;
 }
+
+/* SVG decorativo de la portada (src/img/rama-olivo.svg, insertado en el
+   DOM con posthtml-include para que el CSS alcance sus nodos). */
+.rama-olivo {
+  display: block;
+  width: clamp(48px, 6vw, 72px);
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Animaciones ---------- */
+
+/* Entrada del titular: una sola pasada, acompana la carga de la pagina. */
+@keyframes entrada-portada {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Balanceo continuo pero lento del ramo de olivo. */
+@keyframes balanceo-rama {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+.hero h1 {
+  animation: entrada-portada 0.6s ease-out both;
+}
+
+.hero p {
+  animation: entrada-portada 0.6s ease-out 0.15s both;
+}
+
+.rama-olivo__ramo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: balanceo-rama 4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .hero p,
+  .rama-olivo__ramo {
+    animation: none;
+  }
+}
+
+/* ---------- Contenido ---------- */
 
 .saltar {
   position: absolute;
@@ -167,4 +252,22 @@ button {
   padding: 0.5rem 1rem;
   font-size: 1rem;
   cursor: pointer;
+}
+
+/* max-width evita el desbordamiento horizontal; height:auto libera la
+   altura fijada por el atributo height="315" del HTML para que
+   aspect-ratio pueda mantener la proporcion del video. */
+iframe {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Contenedor de las formas SVG reutilizables (clipPath). Fuera del flujo:
+   el SVG no se pinta, solo aporta la definicion al DOM. */
+.svg-formas {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }

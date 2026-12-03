@@ -12,7 +12,13 @@
     <main id="contenido">
         <h1>Escalivada</h1>
 
-        <img src="../img/escalivada.png" alt="Bandeja de escalivada con pimiento, cebolla y berenjena asados">
+        <picture>
+          <source media="(max-width: 600px)" type="image/avif" srcset="../img/escalivada-1x1.png?as=avif&width=600">
+          <source media="(max-width: 600px)" type="image/webp" srcset="../img/escalivada-1x1.png?as=webp&width=600">
+          <source type="image/avif" srcset="../img/escalivada.png?as=avif&width=600">
+          <source type="image/webp" srcset="../img/escalivada.png?as=webp&width=600">
+          <img src="../img/escalivada.png" alt="Bandeja de escalivada con pimiento, cebolla y berenjena asados">
+        </picture>
 
         <h2>Qué es</h2>
         <p>La escalivada es uno de los platos más sencillos y populares de la cocina catalana: verduras asadas enteras y servidas en tiras con aceite de oliva. Su nombre viene del verbo catalán <span lang="ca">escalivar</span>, que significa asar sobre las brasas. Tradicionalmente se hace al fuego de leña, pero en casa queda muy bien en el horno. Se come como entrante, sobre una tostada de pan o acompañando carnes a la brasa.</p>
@@ -43,23 +49,33 @@
         <h2>Imágenes ingredientes</h2>
         <div class="galeria">
           <figure>
-            <img src="../img/cebolla.png" alt="Dos cebollas, una entera y otra cortada por la mitad">
+            <img src="../img/cebolla.png"
+                 srcset="../img/cebolla.png?width=200 1x, ../img/cebolla.png?width=400 2x"
+                 alt="Dos cebollas, una entera y otra cortada por la mitad">
             <figcaption>Cebolla</figcaption>
           </figure>
           <figure>
-            <img src="../img/berenjena.png" alt="Berenjena entera y unas rodajas">
+            <img src="../img/berenjena.png"
+                 srcset="../img/berenjena.png?width=200 1x, ../img/berenjena.png?width=400 2x"
+                 alt="Berenjena entera y unas rodajas">
             <figcaption>Berenjena</figcaption>
           </figure>
           <figure>
-            <img src="../img/pimiento-rojo.png" alt="Pimiento rojo entero y cortado en aros">
+            <img src="../img/pimiento-rojo.png"
+                 srcset="../img/pimiento-rojo.png?width=200 1x, ../img/pimiento-rojo.png?width=400 2x"
+                 alt="Pimiento rojo entero y cortado en aros">
             <figcaption>Pimiento rojo</figcaption>
           </figure>
           <figure>
-            <img src="../img/tomate.png" alt="Tres tomates enteros y uno cortado por la mitad">
+            <img src="../img/tomate.png"
+                 srcset="../img/tomate.png?width=200 1x, ../img/tomate.png?width=400 2x"
+                 alt="Tres tomates enteros y uno cortado por la mitad">
             <figcaption>Tomate</figcaption>
           </figure>
           <figure>
-            <img src="../img/ajo.png" alt="Cabeza de ajos y algunos dientes sueltos">
+            <img src="../img/ajo.png"
+                 srcset="../img/ajo.png?width=200 1x, ../img/ajo.png?width=400 2x"
+                 alt="Cabeza de ajos y algunos dientes sueltos">
             <figcaption>Cabeza de ajos</figcaption>
           </figure>
         </div>
@@ -68,7 +84,6 @@
             <iframe width="560" height="315"
               src="https://www.youtube.com/embed/LF_VGzC94oE"
               title="Vídeo: cómo hacer escalivada al horno (en catalán)"
-              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen></iframe>

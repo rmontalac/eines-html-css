@@ -1,0 +1,10 @@
+<svg class="svg-formas" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Onda senoidal de 3 periodos, amplitud 0.035 de la altura del elemento.
+         clipPathUnits="objectBoundingBox" expresa las coordenadas como fraccion
+         de la caja del elemento recortado, asi la onda se adapta a cualquier tamano. -->
+    <clipPath id="onda-portada" clipPathUnits="objectBoundingBox">
+      <path d="M0,0 H1 V0.965 c-0.05556,0.04667 -0.11111,0.04667 -0.16667,0 s-0.11111,-0.04667 -0.16667,0 s-0.11111,0.04667 -0.16667,0 s-0.11111,-0.04667 -0.16667,0 s-0.11111,0.04667 -0.16667,0 s-0.11111,-0.04667 -0.16667,0 Z" />
+    </clipPath>
+  </defs>
+</svg>

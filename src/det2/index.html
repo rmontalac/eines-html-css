@@ -12,7 +12,13 @@
     <main id="contenido">
         <h1>Samfaina</h1>
 
-            <img src="../img/samfaina.png" alt="Cazuela de barro con samfaina">
+            <picture>
+              <source media="(max-width: 600px)" type="image/avif" srcset="../img/samfaina-1x1.png?as=avif&width=600">
+              <source media="(max-width: 600px)" type="image/webp" srcset="../img/samfaina-1x1.png?as=webp&width=600">
+              <source type="image/avif" srcset="../img/samfaina.png?as=avif&width=600">
+              <source type="image/webp" srcset="../img/samfaina.png?as=webp&width=600">
+              <img src="../img/samfaina.png" alt="Cazuela de barro con samfaina">
+            </picture>
 
             <h2>Qué es</h2>
             <p>La samfaina es un guiso de verduras típico de la cocina catalana, muy parecido al pisto o a la ratatouille francesa. Se hace a fuego lento con berenjena, calabacín, pimiento, cebolla y tomate, y el aceite de oliva le da todo el sabor. Se puede comer sola, con pan, o como acompañamiento de carnes y pescados como el bacalao.</p>
@@ -41,43 +47,63 @@
             <h2>Imágenes ingredientes</h2>
             <div class="galeria">
             <figure>
-              <img src="../img/cebolla-2.png" alt="Cebolla entera">
+              <img src="../img/cebolla-2.png"
+                   srcset="../img/cebolla-2.png?width=200 1x, ../img/cebolla-2.png?width=400 2x"
+                   alt="Cebolla entera">
               <figcaption>Cebolla</figcaption>
             </figure>
             <figure>
-              <img src="../img/ajo-2.png" alt="Cabeza de ajos y un diente suelto">
+              <img src="../img/ajo-2.png"
+                   srcset="../img/ajo-2.png?width=200 1x, ../img/ajo-2.png?width=400 2x"
+                   alt="Cabeza de ajos y un diente suelto">
               <figcaption>Ajo</figcaption>
             </figure>
             <figure>
-              <img src="../img/pimiento-rojo-2.png" alt="Pimiento rojo entero">
+              <img src="../img/pimiento-rojo-2.png"
+                   srcset="../img/pimiento-rojo-2.png?width=200 1x, ../img/pimiento-rojo-2.png?width=400 2x"
+                   alt="Pimiento rojo entero">
               <figcaption>Pimiento rojo</figcaption>
             </figure>
             <figure>
-              <img src="../img/pimiento-verde.png" alt="Pimiento verde italiano">
+              <img src="../img/pimiento-verde.png"
+                   srcset="../img/pimiento-verde.png?width=200 1x, ../img/pimiento-verde.png?width=400 2x"
+                   alt="Pimiento verde italiano">
               <figcaption>Pimiento verde</figcaption>
             </figure>
             <figure>
-              <img src="../img/calabacin.png" alt="Calabacín entero y unas rodajas">
+              <img src="../img/calabacin.png"
+                   srcset="../img/calabacin.png?width=200 1x, ../img/calabacin.png?width=400 2x"
+                   alt="Calabacín entero y unas rodajas">
               <figcaption>Calabacín</figcaption>
             </figure>
             <figure>
-              <img src="../img/berenjena-2.png" alt="Berenjena entera">
+              <img src="../img/berenjena-2.png"
+                   srcset="../img/berenjena-2.png?width=200 1x, ../img/berenjena-2.png?width=400 2x"
+                   alt="Berenjena entera">
               <figcaption>Berenjena</figcaption>
             </figure>
             <figure>
-              <img src="../img/tomates-rama.png" alt="Racimo de tomates en rama">
+              <img src="../img/tomates-rama.png"
+                   srcset="../img/tomates-rama.png?width=200 1x, ../img/tomates-rama.png?width=400 2x"
+                   alt="Racimo de tomates en rama">
               <figcaption>Tomates</figcaption>
             </figure>
             <figure>
-              <img src="../img/aceite.png" alt="Aceitera de aceite de oliva con aceitunas">
+              <img src="../img/aceite.png"
+                   srcset="../img/aceite.png?width=200 1x, ../img/aceite.png?width=400 2x"
+                   alt="Aceitera de aceite de oliva con aceitunas">
               <figcaption>Aceite de oliva</figcaption>
             </figure>
             <figure>
-              <img src="../img/sal.png" alt="Bol de madera con sal">
+              <img src="../img/sal.png"
+                   srcset="../img/sal.png?width=200 1x, ../img/sal.png?width=400 2x"
+                   alt="Bol de madera con sal">
               <figcaption>Sal</figcaption>
             </figure>
             <figure>
-              <img src="../img/tomillo.png" alt="Ramitas de tomillo fresco">
+              <img src="../img/tomillo.png"
+                   srcset="../img/tomillo.png?width=200 1x, ../img/tomillo.png?width=400 2x"
+                   alt="Ramitas de tomillo fresco">
               <figcaption>Tomillo</figcaption>
             </figure>
           </div>
@@ -86,7 +112,6 @@
             <iframe width="560" height="315"
                 src="https://www.youtube.com/embed/W0HAC1WIPiw"
                 title="Vídeo: cómo preparar samfaina (en catalán)"
-                frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen></iframe>
